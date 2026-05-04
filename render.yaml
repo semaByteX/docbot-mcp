@@ -1,0 +1,21 @@
+# Configuración "Infrastructure as Code" de Render.
+# Si el repo tiene este fichero, Render configura el servicio
+# automáticamente cuando lo conectas. Equivalente NoCode al
+# wizard de la web pero reproducible.
+
+services:
+  - type: web
+    name: docbot-mcp
+    runtime: python
+    plan: free
+    region: frankfurt          # cámbialo si prefieres oregon / singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false            # se introduce manualmente en el dashboard
+      - key: CLAUDE_MODEL
+        value: claude-sonnet-4-6
+      - key: PYTHON_VERSION
+        value: "3.12"
